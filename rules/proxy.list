@@ -39,6 +39,7 @@ DOMAIN-SUFFIX,twimg.com
 DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,spacex.com
 DOMAIN-SUFFIX,tesla.com
+DOMAIN-SUFFIX,starlink.com
 # > Facebook
 DOMAIN-KEYWORD,instagram
 DOMAIN-KEYWORD,whatsapp
