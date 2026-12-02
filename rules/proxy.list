@@ -32,11 +32,13 @@ DOMAIN-SUFFIX,cloud.microsoft
 DOMAIN-SUFFIX,sharepoint.com
 DOMAIN-SUFFIX,microsoftonline.com
 DOMAIN-SUFFIX,static.microsoft
-# > Twitter & X
+# > SpaceX
 DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,twitter.com
 DOMAIN-SUFFIX,twimg.com
 DOMAIN-SUFFIX,t.co
+DOMAIN-SUFFIX,spacex.com
+DOMAIN-SUFFIX,tesla.com
 # > Facebook
 DOMAIN-KEYWORD,instagram
 DOMAIN-KEYWORD,whatsapp
