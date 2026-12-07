@@ -1,5 +1,6 @@
 # > Google
 DOMAIN-KEYWORD,google
+DOMAIN-KEYWORD,youtube
 DOMAIN-KEYWORD,gmail
 DOMAIN-SUFFIX,g.co
 DOMAIN-SUFFIX,godaddy.com
@@ -8,7 +9,6 @@ DOMAIN-SUFFIX,goodreaders.com
 DOMAIN-SUFFIX,goodreads.com
 DOMAIN-SUFFIX,gstatic.com
 DOMAIN-SUFFIX,googleapis.cn
-DOMAIN-KEYWORD,youtube
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,ytimg.com
 # > Microsoft
@@ -123,6 +123,7 @@ DOMAIN-SUFFIX,navicat.com
 DOMAIN-SUFFIX,nssurge.com
 DOMAIN-SUFFIX,superlogical.com
 DOMAIN-SUFFIX,tailscale.com
+DOMAIN-SUFFIX,phncdn.com
 # > TLD
 DOMAIN-SUFFIX,ai
 DOMAIN-SUFFIX,io
