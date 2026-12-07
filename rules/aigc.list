@@ -2,14 +2,11 @@
 DOMAIN-SUFFIX,tikkerai.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,chatgpt.com
-DOMAIN-SUFFIX,claude.ai
-DOMAIN-SUFFIX,claude.com
-DOMAIN-SUFFIX,claude.dev
+DOMAIN-KEYWORD,cluade
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
-DOMAIN-SUFFIX,cursor.sh
-DOMAIN-SUFFIX,cursor.com
+DOMAIN-KEYWORD,cursor
 DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,openrouter.ai
 DOMAIN-SUFFIX,huggingface.co
