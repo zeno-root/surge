@@ -1,8 +1,4 @@
-DOMAIN-SUFFIX,claude.ai
-DOMAIN-SUFFIX,claude.com
-DOMAIN-SUFFIX,anthropic.com
 DOMAIN-KEYWORD,claude
-DOMAIN-SUFFIX,stripe.com
-DOMAIN-SUFFIX,stripe.network
-DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-KEYWORD,strip
 DOMAIN-SUFFIX,withpersona.com
