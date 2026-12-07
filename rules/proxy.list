@@ -95,6 +95,7 @@ DOMAIN-KEYWORD,cloudflare
 DOMAIN-KEYWORD,akamai
 DOMAIN-KEYWORD,quora
 DOMAIN-KEYWORD,amazon
+DOMAIN-KEYWORD,stripe.com
 DOMAIN-SUFFIX,notion.com
 DOMAIN-SUFFIX,deepl.com
 DOMAIN-SUFFIX,mozilla.org
@@ -116,7 +117,6 @@ DOMAIN-SUFFIX,medium.com
 DOMAIN-SUFFIX,spotify.com
 DOMAIN-SUFFIX,futunn.com
 DOMAIN-SUFFIX,tradingview.com
-DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,okx.com
 DOMAIN-SUFFIX,mikrotik.com
 DOMAIN-SUFFIX,navicat.com
