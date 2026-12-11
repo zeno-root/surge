@@ -6,6 +6,7 @@ DOMAIN-KEYWORD,alipay
 DOMAIN-KEYWORD,aliyun
 DOMAIN-KEYWORD,bili
 DOMAIN-KEYWORD,byte
+DOMAIN-KEYWORD,meituan
 DOMAIN-SUFFIX,qq.com
 DOMAIN-SUFFIX,jd.com
 DOMAIN-SUFFIX,taobao.com
@@ -13,8 +14,6 @@ DOMAIN-SUFFIX,tmall.com
 DOMAIN-SUFFIX,qcloud.com
 DOMAIN-SUFFIX,deepseek.com
 DOMAIN-SUFFIX,kimi.com
-DOMAIN-SUFFIX,cmbchina.com
-DOMAIN-SUFFIX,eastmoney.com
 DOMAIN-SUFFIX,amap.com
 DOMAIN-SUFFIX,douyin.com
 DOMAIN-SUFFIX,doubao.com
@@ -22,6 +21,6 @@ DOMAIN-SUFFIX,zijieapi.com
 DOMAIN-SUFFIX,jianying.com
 DOMAIN-SUFFIX,hdslb.com
 DOMAIN-SUFFIX,ithome.com
-DOMAIN-SUFFIX,meituan.net
-DOMAIN-SUFFIX,meituan.com
 DOMAIN-SUFFIX,netease.com
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,eastmoney.com
