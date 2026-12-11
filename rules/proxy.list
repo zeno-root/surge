@@ -13,6 +13,7 @@ DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,ytimg.com
 # > Microsoft
 DOMAIN-KEYWORD,vscode
+DOMAIN-KEYWORD,azure
 DOMAIN-SUFFIX,microsoft.com
 DOMAIN-SUFFIX,windows.com
 DOMAIN-SUFFIX,windows.net
