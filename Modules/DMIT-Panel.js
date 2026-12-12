@@ -44,11 +44,14 @@ function panel(rows) {
   const times=rows.filter(r=>r.time).map(r=>r.time);
   const at=new Date(Math.min(...times)*1000);
   const stamp=times.length ? pad(at.getHours())+":"+pad(at.getMinutes()) : "Offline";
-  const min=Math.min(...rows.map(r=>r.coverage));
-  const color=rows.some(r=>r.gap || r.coverage==null) ? "#A5ADBA" : min>=1.2 ? "#79CDB1" :
-    min>=1 ? "#85AFE8" : min>=0.9 ? "#EDB477" : "#EC929B";
+  // Higher risk moves the needle clockwise. Use the least covered node.
+  const min=rows.length && !rows.some(r=>r.gap || r.coverage==null)
+    ? Math.min(...rows.map(r=>r.coverage)) : NaN;
+  const [needle,color]=Number.isNaN(min) ? [50,"#A5ADBA"] :
+    min>=1.2 ? [0,"#79CDB1"] : min>=1 ? [33,"#85AFE8"] :
+    min>=0.8 ? [50,"#EDB477"] : min>=0.3 ? [67,"#EC929B"] : [100,"#E87983"];
   return {title:"DMIT Traffic  ·  "+stamp,content:rows.map(r=>r.text).join("\n\n"),
-    icon:"gauge.with.dots.needle.50percent","icon-color":color};
+    icon:"gauge.with.dots.needle."+needle+"percent","icon-color":color};
 }
 if(typeof module!=="undefined") module.exports={row,panel,nodes};
 if(typeof $done!=="undefined") {
