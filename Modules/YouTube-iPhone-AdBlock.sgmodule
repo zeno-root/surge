@@ -1,0 +1,16 @@
+#!name=YouTube iPhone AdBlock
+#!desc=过滤播放广告与首页、播放页推广卡片，保留普通推荐和 Shorts。
+#!system=ios
+#!version=0.1.9
+
+[URL Rewrite]
+^https://youtubei\.googleapis\.com(:443)?/youtubei/v1/player/ad_break(?:\?.*)?$ _ reject
+^https://[a-z0-9-]+\.googlevideo\.com(:443)?/initplayback\?(?:[^#]*&)?oad(?:[=&]|$) _ reject
+
+[Script]
+youtube-playback-019 = type=http-response,pattern=^https://youtubei\.googleapis\.com(:443)?/youtubei/v1/(player|get_watch)(?:\?.*)?$,requires-body=true,max-size=3000000,binary-body-mode=true,script-path=Modules/YouTube-iPhone-Response-v019.js
+youtube-home-019 = type=http-response,pattern=^https://youtubei\.googleapis\.com(:443)?/youtubei/v1/browse(?:\?.*)?$,requires-body=true,max-size=3000000,binary-body-mode=true,script-path=Modules/YouTube-iPhone-Response-v019.js
+youtube-next-019 = type=http-response,pattern=^https://youtubei\.googleapis\.com(:443)?/youtubei/v1/next(?:\?.*)?$,requires-body=true,max-size=3000000,binary-body-mode=true,script-path=Modules/YouTube-iPhone-Response-v019.js
+
+[MITM]
+hostname = %INSERT% youtubei.googleapis.com, *.googlevideo.com

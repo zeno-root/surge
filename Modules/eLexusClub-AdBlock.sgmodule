@@ -1,0 +1,11 @@
+#!name=Lexus App AdBlock
+#!desc=拦截社区与购车服务，并整域拒绝 elcdmswaf.g-book.com.cn。
+#!system=ios
+
+[Rule]
+DOMAIN,elc-community.lexus.com.cn,REJECT
+DOMAIN,elc-communitycdn.lexus.com.cn,REJECT
+DOMAIN,caronline-obs.dms.lexus.com.cn,REJECT
+DOMAIN,ui-onlineorder-h5.dms.lexus.com.cn,REJECT
+DOMAIN,bff-dms-onlineorder-front.dms.lexus.com.cn,REJECT
+# DOMAIN,elcdmswaf.g-book.com.cn,REJECT

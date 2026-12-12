@@ -1,0 +1,10 @@
+#!name=DMIT Traffic
+#!desc=手动刷新三台主机的本期流量估算，时间为服务器采样时间。
+#!version=2.0.0
+#!system=ios
+
+[Panel]
+DMITTraffic = title="DMIT Traffic",content="Tap refresh to update",script-name=DMITTraffic,update-interval=60
+
+[Script]
+DMITTraffic = type=generic,script-path=Modules/DMIT-Panel.js,timeout=12

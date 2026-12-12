@@ -1,0 +1,58 @@
+// Local configuration only: [meter ID, HTTPS host without scheme, bearer token, quota in GB].
+const nodes = [
+  ["DMIT-US-3T","","",3300],
+  ["DMIT-US-5T","","",5000],
+  ["DMIT-US-7T","","",7000]
+];
+const pad = n => String(n).padStart(2,"0");
+const tb = n => (n/1e12).toFixed(2);
+const label = name => name.replace(/^DMIT-US-/, "🇺🇸 LAX-");
+function row(node, data, now) {
+  const {name, quota, used, time, start, reset, gap} = data;
+  if (name !== node[0] || quota !== node[3]*1e9 || ![used,time,reset].every(Number.isSafeInteger)
+      || used < 0 || reset <= time || Math.abs(time-now)>90) throw Error("invalid sample");
+  const left = Math.max(0,quota-used);
+  const pct = left*100/quota;
+  // Remaining capacity divided by projected demand at the cycle's average rate.
+  const elapsed = time-start;
+  const ready = Number.isSafeInteger(start) && elapsed>=300 &&
+    reset-start>=28*86400 && reset-start<=31*86400;
+  const coverage = !ready ? null : used===0 ? Infinity :
+    (left/used)*(elapsed/(reset-time));
+  const date = new Date(reset*1000);
+  const month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[date.getUTCMonth()];
+  const days = Math.ceil((reset-time)/86400);
+  return {time,coverage,gap,text:[
+    label(name)+"    "+(gap ? "Data gap" : pct.toFixed(1)+"% left"),
+    (gap ? "" : "⇅  "+tb(left)+" / "+tb(quota)+" TB  ·  ")+month+" "+pad(date.getUTCDate())+"  ·  "+days+"d"
+  ].join("\n")};
+}
+function read(node) {
+  return new Promise(resolve=>{
+    const fail=()=>resolve({gap:true,text:label(node[0])+" · Refresh failed"});
+    if (!node[1] || !node[2]) return resolve({gap:true,text:label(node[0])+" · Not configured"});
+    const timer=setTimeout(fail,8500);
+    $httpClient.post({url:"https://"+node[1]+"/dmit-meter/v2",
+      headers:{Authorization:"Bearer "+node[2]},body:""}, (err,res,body)=>{
+      clearTimeout(timer);
+      if(err || Number(res?.status)!==200) return fail();
+      try {resolve(row(node,JSON.parse(body),Date.now()/1000));} catch (_) {fail();}
+    });
+  });
+}
+function panel(rows) {
+  const times=rows.filter(r=>r.time).map(r=>r.time);
+  const at=new Date(Math.min(...times)*1000);
+  const stamp=times.length ? pad(at.getHours())+":"+pad(at.getMinutes()) : "Offline";
+  const min=Math.min(...rows.map(r=>r.coverage));
+  const color=rows.some(r=>r.gap || r.coverage==null) ? "#A5ADBA" : min>=1.2 ? "#79CDB1" :
+    min>=1 ? "#85AFE8" : min>=0.9 ? "#EDB477" : "#EC929B";
+  return {title:"DMIT Traffic  ·  "+stamp,content:rows.map(r=>r.text).join("\n\n"),
+    icon:"gauge.with.dots.needle.50percent","icon-color":color};
+}
+if(typeof module!=="undefined") module.exports={row,panel,nodes};
+if(typeof $done!=="undefined") {
+  if(typeof $trigger!=="undefined" && ($trigger==="button" || $trigger==="auto-interval"))
+    Promise.all(nodes.map(read)).then(rows=>$done(panel(rows))).catch(()=>$done(panel([{gap:true,text:"Refresh failed"}])));
+  else $done({title:"DMIT Traffic",content:"Tap refresh to update",icon:"gauge.with.dots.needle.50percent","icon-color":"#A5ADBA"});
+}

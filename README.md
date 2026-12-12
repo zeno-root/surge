@@ -1,5 +1,7 @@
 # Surge Rules
 
+[自建 iOS 模块](Modules/README.md)涵盖 YouTube、高德地图、Lexus 广告过滤及 DMIT 流量面板。
+
 一组简洁、可读、可远程引用的 Surge 分流规则，覆盖 AI、Apple、中国大陆直连、常用海外服务与自定义 IP 规则。
 
 这个仓库适合希望自己维护 Surge 策略组、但不想把所有域名规则都塞进主配置文件的人。规则按用途拆分，便于审阅、订阅和逐步调整。
