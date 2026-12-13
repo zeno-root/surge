@@ -110,6 +110,8 @@ DOMAIN-SUFFIX,cloudmagic.com
 DOMAIN-SUFFIX,dribbble.com
 DOMAIN-SUFFIX,duckduckgo.com
 DOMAIN-SUFFIX,instapaper.com
+DOMAIN-SUFFIX,pornhub.com
+DOMAIN-SUFFIX,phncdn.com
 DOMAIN-SUFFIX,weather.com
 DOMAIN-SUFFIX,wikimedia.org
 DOMAIN-SUFFIX,wikipedia.com
@@ -125,7 +127,6 @@ DOMAIN-SUFFIX,navicat.com
 DOMAIN-SUFFIX,nssurge.com
 DOMAIN-SUFFIX,superlogical.com
 DOMAIN-SUFFIX,tailscale.com
-DOMAIN-SUFFIX,phncdn.com
 DOMAIN-SUFFIX,v2ex.com
 DOMAIN-SUFFIX,yandex.com
 # > TLD
