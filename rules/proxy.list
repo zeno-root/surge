@@ -127,6 +127,7 @@ DOMAIN-SUFFIX,superlogical.com
 DOMAIN-SUFFIX,tailscale.com
 DOMAIN-SUFFIX,phncdn.com
 DOMAIN-SUFFIX,v2ex.com
+DOMAIN-SUFFIX,yandex.com
 # > TLD
 DOMAIN-SUFFIX,ai
 DOMAIN-SUFFIX,io
