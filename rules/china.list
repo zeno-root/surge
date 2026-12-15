@@ -23,3 +23,5 @@ DOMAIN-SUFFIX,ithome.com
 DOMAIN-SUFFIX,netease.com
 DOMAIN-SUFFIX,cmbchina.com
 DOMAIN-SUFFIX,eastmoney.com
+# > Global Tech
+DOMAIN-SUFFIX,windowsupdate.com
