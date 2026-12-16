@@ -3,7 +3,6 @@ DOMAIN-KEYWORD,baidu
 DOMAIN-KEYWORD,tencent
 DOMAIN-KEYWORD,alipay
 DOMAIN-KEYWORD,aliyun
-DOMAIN-KEYWORD,bili
 DOMAIN-KEYWORD,byte
 DOMAIN-KEYWORD,meituan
 DOMAIN-SUFFIX,qq.com
@@ -18,9 +17,19 @@ DOMAIN-SUFFIX,douyin.com
 DOMAIN-SUFFIX,doubao.com
 DOMAIN-SUFFIX,zijieapi.com
 DOMAIN-SUFFIX,jianying.com
-DOMAIN-SUFFIX,hdslb.com
 DOMAIN-SUFFIX,ithome.com
 DOMAIN-SUFFIX,netease.com
 DOMAIN-SUFFIX,cmbchina.com
 DOMAIN-SUFFIX,eastmoney.com
 DOMAIN-SUFFIX,windowsupdate.com
+
+# > Bilibili
+DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,biliapi.com
+DOMAIN-SUFFIX,biliapi.net
+DOMAIN-SUFFIX,bilivideo.com
+DOMAIN-SUFFIX,bilivideo.net
+DOMAIN-SUFFIX,biliimg.com
+DOMAIN-SUFFIX,hdslb.com
+DOMAIN-SUFFIX,biligame.com
+DOMAIN-SUFFIX,b23.tv
