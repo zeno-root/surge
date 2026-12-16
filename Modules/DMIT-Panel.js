@@ -12,32 +12,41 @@ function row(node, data, now) {
   if (name !== node[0] || quota !== node[3]*1e9 || ![used,time,reset].every(Number.isSafeInteger)
       || used < 0 || reset <= time || Math.abs(time-now)>90) throw Error("invalid sample");
   const left = Math.max(0,quota-used);
-  const pct = left*100/quota;
   // Remaining capacity divided by projected demand at the cycle's average rate.
   const elapsed = time-start;
   const ready = Number.isSafeInteger(start) && elapsed>=300 &&
     reset-start>=28*86400 && reset-start<=31*86400;
   const coverage = !ready ? null : used===0 ? Infinity :
     (left/used)*(elapsed/(reset-time));
+  const pct = (Math.round(used*10000/quota)/100).toFixed(2);
   const date = new Date(reset*1000);
   const month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[date.getUTCMonth()];
   const days = Math.ceil((reset-time)/86400);
   return {time,coverage,gap,text:[
-    label(name)+"    "+(gap ? "Data gap" : pct.toFixed(1)+"% left"),
-    (gap ? "" : "⇅  "+tb(left)+" / "+tb(quota)+" TB  ·  ")+month+" "+pad(date.getUTCDate())+"  ·  "+days+"d"
+    label(name)+"  "+(gap ? "Data gap" : pct+"% used"),
+    (gap ? "" : "⇅  "+tb(used)+" / "+tb(quota)+" TB  ·  ")+month+" "+pad(date.getUTCDate())+"  ·  "+days+"d"
   ].join("\n")};
 }
 function read(node) {
   return new Promise(resolve=>{
     const fail=()=>resolve({gap:true,text:label(node[0])+" · Refresh failed"});
     if (!node[1] || !node[2]) return resolve({gap:true,text:label(node[0])+" · Not configured"});
-    const timer=setTimeout(fail,8500);
-    $httpClient.post({url:"https://"+node[1]+"/dmit-meter/v2",
-      headers:{Authorization:"Bearer "+node[2]},body:""}, (err,res,body)=>{
-      clearTimeout(timer);
-      if(err || Number(res?.status)!==200) return fail();
-      try {resolve(row(node,JSON.parse(body),Date.now()/1000));} catch (_) {fail();}
-    });
+    const is3T=node[0]==="DMIT-US-3T";
+    let expired=false;
+    const timer=setTimeout(()=>{expired=true;fail();},is3T ? 10500 : 8500);
+    function request(backup) {
+      const route=is3T ? {policy:backup ? "🇺🇸DMIT-7T-VLESS" : "DIRECT",timeout:backup ? 5 : 4} : {};
+      $httpClient.post({url:"https://"+node[1]+"/dmit-meter/v2",...route,
+        headers:{Authorization:"Bearer "+node[2]},body:""}, (err,res,body)=>{
+        if (expired) return;
+        const status=Number(res?.status);
+        if (is3T && !backup && (!status || status>=500 || status===408)) return request(true);
+        clearTimeout(timer);
+        if(err || status!==200) return fail();
+        try {resolve(row(node,JSON.parse(body),Date.now()/1000));} catch (_) {fail();}
+      });
+    }
+    request(false);
   });
 }
 function panel(rows) {
