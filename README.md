@@ -1,6 +1,6 @@
 # Surge Rules
 
-[自建 Surge 模块](Modules/README.md)包括 iOS 广告过滤、DMIT 流量面板和 Mac 版 CordCloud 流量与自动签到面板。
+[自建 Surge 模块](Modules/README.md)包括 iOS 广告过滤、DMIT 流量面板、Mac 版 CordCloud 流量与自动签到面板，以及 OpenRouter 用量与余额面板。
 
 一组简洁、可读、可远程引用的 Surge 分流规则，覆盖 AI、Apple、中国大陆直连、常用海外服务与自定义 IP 规则。
 

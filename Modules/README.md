@@ -9,6 +9,38 @@ iOS 模块于 2026-12-12 从 iPhone 当前启用的本地模块整理。按需�
 | Lexus App AdBlock | [模块](eLexusClub-AdBlock.sgmodule) | 屏蔽社区及购车相关服务，可能影响正常功能。文件描述中提到的 elcdmswaf 整域规则在正文中已注释。 |
 | DMIT Traffic 2.0.0 | [模块](DMIT-Traffic.sgmodule) 和 [面板模板](DMIT-Panel.js) | 需要独立的计量服务。按键或 Surge 的 auto-interval 触发读取。未配置节点不会发出请求。 |
 | CordCloud 3.1.0（Mac） | [模块](CordCloud.sgmodule) 和 [脚本](CordCloud.js) | 显示今日已用、过去已用、剩余流量、签到状态和今日奖励，支持定时和手动签到。首次需手动授权。 |
+| OpenRouter 1.0.0（Mac） | [模块](OpenRouter.sgmodule) 和 [脚本](OpenRouterUsage.js) | 显示工作区消费、请求、Token、缓存命中率、每把 Key 的月度消费和账户余额，支持分档预警。 |
+
+## OpenRouter 本地配置（Surge Mac）
+
+1. 将 `OpenRouter.sgmodule` 放在 Surge 配置目录根部，将 `OpenRouterUsage.js` 放到该目录的 `Modules/` 子目录。无需开启 MITM。
+2. 在 [OpenRouter 管理密钥页](https://openrouter.ai/settings/management-keys) 创建专用 Custom 管理密钥。仅将 Analytics、API keys 和 Billing 设为 Read Only，其余设为 None。分 Key 查询需要 API keys 读取权限。账户余额由账户总额度减去累计消耗得到，与单个工作区预算分开计算。
+3. 从 Activity 页面地址的 `workspace_id` 获取工作区 UUID。在本机 Mac 的 zsh 终端运行下列命令，按提示输入 UUID 和密钥。脚本只在首次配置时写入，遇到已有文件会停止。已有同名密钥时，只需补齐缺少的工作区文件。
+
+```zsh
+(
+  set -e
+  set -o noclobber
+  umask 077
+  dir="$HOME/Library/Application Support/com.nssurge.surge-mac/SGJSVMPersistentStore"
+  mkdir -p "$dir"
+  if [[ ! -e "$dir/OpenRouterPanelV1_workspace" ]]; then
+    read -r 'workspace?工作区 UUID > '
+    [[ -n "$workspace" ]] || exit 1
+    printf '%s' "$workspace" > "$dir/OpenRouterPanelV1_workspace"
+  fi
+  if [[ ! -e "$dir/OpenRouterPanelV1_auth" ]]; then
+    read -rs 'token?只读管理密钥 > '
+    printf '\n'
+    [[ -n "$token" ]] || exit 1
+    printf '%s' "$token" > "$dir/OpenRouterPanelV1_auth"
+  fi
+)
+```
+
+4. 在 Surge 中开启脚本和本地模块，打开面板刷新。存储文件为本机明文，其他 Surge 脚本也可能读取，仅运行可信脚本。不要将这些文件同步或提交。卸载时撤销专用密钥，并移除本机的 `OpenRouterPanelV1_` 系列文件。每台 Mac 仅配置一个工作区，切换前也要清除旧缓存和预警状态。
+
+按北京时间统计今日和本月至今的 Total Usage，包含 BYOK。面板展示月消费最高的四把 Key，其余合计。打开面板时若已超过 5 分钟则刷新，也可手动刷新。Surge 运行且设备唤醒时每 15 分钟检查一次。今日消费达到 20、50、100 美元时分别提醒，跨多档只提醒最高档。余额低于 20 美元时提醒，恢复后再次跌破才重发。查询失败时标注缓存状态，连续失败的定时检查每 6 小时最多提醒一次。脚本只发送通知，不修改业务密钥或预算。
 
 ## CordCloud 本地配置（Surge Mac）
 

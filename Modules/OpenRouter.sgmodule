@@ -1,0 +1,10 @@
+#!name=OpenRouter · 用量与余额
+#!desc=默认工作区消费、账户余额和月度分 Key 统计，按北京时间每 15 分钟检查预警。密钥仅存于本机 Surge。
+#!version=1.0.0
+
+[Panel]
+OpenRouterUsage = title="OpenRouter · 用量与余额",content="点击刷新获取消费与余额",script-name=OpenRouterPanel,update-interval=300
+
+[Script]
+OpenRouterPanel = type=generic,script-path=Modules/OpenRouterUsage.js,timeout=25
+OpenRouterMonitor = type=cron,cronexp="*/15 * * * *",script-path=Modules/OpenRouterUsage.js,timeout=25
