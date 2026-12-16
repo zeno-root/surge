@@ -1,0 +1,14 @@
+#!name=CordCloud · 每日自动签到
+#!desc=每天 09:05 签到，14:05、20:05 补查。仅本机使用，勿同步登录信息。
+#!version=3.0.0
+#!system=mac
+#!arguments=setup:off
+#!arguments-desc=首次授权时临时填写官网会话 Cookie 值，面板确认后改回 off。填 clear 再刷新流量卡可清除本地会话。
+
+[Panel]
+CCFlow = title="CordCloud · 流量使用情况",content="请刷新流量卡",script-name=CCView3,update-interval=7200
+CCDaily = title="每日签到",content="刷新此卡可手动签到",script-name=CCView3,update-interval=7200
+
+[Script]
+CCView3 = type=generic,script-path=Modules/CordCloud.js,timeout=24,argument="{{{setup}}}"
+CCAuto3 = type=cron,cronexp="5 9,14,20 * * *",script-path=Modules/CordCloud.js,timeout=24
