@@ -29,7 +29,31 @@ const CordCloud = (() => {
       expiry: expiry ? expiry[1] : "" };
   }
 
-  return { root, parse };
+  // 只保留明确的奖励数额，不把账户余额或套餐总量当成签到奖励。
+  function parseReceipt(body) {
+    let msg = body;
+    let explicit = "";
+    try {
+      const obj = JSON.parse(body);
+      if (obj && typeof obj === "object") {
+        if (obj.success === false || obj.ret === 0 || obj.ret === "0") return { reward: null };
+        msg = obj.msg || obj.message || obj.data?.msg || obj.data?.message || obj.data || "";
+        explicit = obj.reward || obj.data?.reward || "";
+      } else if (typeof obj === "string") msg = obj;
+    } catch (_) {} // 官网也可能返回纯文本。
+    msg = text(String(msg)).trim();
+    const duplicate = /已经?签到|已签过|签到过了|重复签到|already checked/i.test(msg);
+    if (duplicate || /失败|未获得|未领取|未成功|错误|failed/i.test(msg)) {
+      return { duplicate, reward: null };
+    }
+    const quantity = /^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*([KMGT]i?B|[KMGT]|字节|bytes?)(?![a-z])/i;
+    const label = /(?:获得|获取|奖励|赠送|送给你|领取|获赠|得到|拿到|增加|加送|签到成功|received|reward|gained)(?:了|您|你|本次|签到|额外|的|流量|为|是|共计|随机|[\s:：+，,！!。])*/i;
+    const match = String(explicit).trim().match(quantity) ||
+      msg.split(label).slice(1).map(part => part.match(quantity)).find(Boolean);
+    return { duplicate, reward: match ? match[1] + " " + match[2] : null };
+  }
+
+  return { root, parse, parseReceipt };
 })();
 
 function dayKey() {
@@ -51,6 +75,9 @@ function dayKey() {
   const sessionKey = "session";
   let state = read(sessionKey);
   let posted = false;
+  let receipt;
+  try { receipt = JSON.parse(read("receipt")); } catch (_) {}
+  if (receipt?.day !== day) receipt = null;
 
   function finish(content, color = "#6970EA", notify = false) {
     if (auto) {
@@ -67,10 +94,14 @@ function dayKey() {
   if (setup === "clear") {
     if (!button || daily) return finish("请手动刷新流量卡以清除授权");
     if (state && !write(sessionKey, null)) return error("清除失败，请检查本地存储");
+    write("receipt", null);
     return finish("已清除本地会话，请将 setup 改回 off");
   }
   const importing = !!setup && setup !== "off";
   if (importing && (!button || daily)) return finish("请刷新流量卡验证授权，再将 setup 改回 off");
+  if (auto && read("autoRun")?.slice(0, 10) !== day) {
+    write("autoRun", new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 19) + "+08:00");
+  }
   if (auto && read("confirmed") === day) return $done();
   if (!importing && !state) return error("请登录 CordCloud 并在本机重新授权");
   let cookie = importing ? setup : state;
@@ -142,18 +173,32 @@ function dayKey() {
       if (read("submitted") === day) return error("今天已发起签到，暂未确认，请在官网核对");
       if (dayKey() !== day || !write("submitted", day)) return error("未能记录签到日期，已取消提交");
       posted = true;
-      await request(true);
+      // 提交后立即保留回执，复查超时也不会丢失。展示前仍需官网确认。
+      const submittedAt = new Date().toISOString();
+      const reply = await request(true);
+      receipt = { day, auto, submittedAt, ...CordCloud.parseReceipt(reply) };
+      write("receipt", JSON.stringify(receipt));
       persist();
       data = CordCloud.parse(await request());
       persist();
       if (!data.done) return error("官网尚未确认签到，请在用户中心核对");
     }
-    if (data.done && dayKey() === day) write("confirmed", day);
-    if (auto) return finish("官网已确认今日签到", "#23BC86", posted);
+    if (data.done && dayKey() === day) {
+      write("confirmed", day);
+      if (receipt && !receipt.confirmedAt && data.last.startsWith(day)) {
+        receipt.confirmedAt = data.last;
+        write("receipt", JSON.stringify(receipt));
+      }
+    }
+    const reward = data.done && dayKey() === day && receipt?.reward;
+    const rewardLine = reward ? "今日奖励：" + reward : "今日奖励：未记录";
+    if (auto) return finish("官网已确认今日签到" + (reward ? "，获得 " + reward : ""), "#23BC86", posted);
     if (daily) {
       const status = data.done ? "今日已签到" : read("submitted") === day ? "已提交，等待官网确认" :
         data.can ? "每日自动签到 · 点刷新可提前签到" : "请在官网核对";
-      return finish("上次：" + data.last + "\n" + status, data.done ? "#23BC86" : "#6970EA");
+      const content = ["上次：" + data.last, status];
+      if (data.done) content.push(rewardLine);
+      return finish(content.join("\n"), data.done ? "#23BC86" : "#6970EA");
     }
     const dots = ["🟠", "🔵", "🟢"];
     const lines = data.rows.map((row, i) => {
